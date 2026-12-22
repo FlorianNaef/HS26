@@ -286,45 +286,33 @@ Mit \textbf{jedem Zyklus} (Loop) wird die \textbf{Auflösung um 1 Bit erhöht!}
     $$ \boxed{ V_{\rm in} = - \frac{V_{\rm ref} \cdot R \cdot C}{ T_{\rm int}} } $$ 
 \end{minipage}
 
-
 \subsubsection{Dual-Slope Wandler}
 
-\begin{minipage}[c]{0.42\columnwidth}
+\begin{minipage}[c]{0.5\columnwidth}
     \includegraphics[width=\columnwidth]{images/dual_slope_ADC.png}
-\end{minipage}
-\hfill
-\begin{minipage}[c]{0.27\columnwidth}
-    \includegraphics[width=0.83\columnwidth]{images/dual_slope_ADC_timing.png}
-\end{minipage}
-\hfill
-\begin{minipage}[c]{0.29\columnwidth}
-    $$ \boxed{ V_{\rm int} = \frac{\overline{V_{\rm in}} \cdot T_{\rm int}}{R_i \cdot C_i} } $$
-    $$ \boxed{ V_{\rm abint} = \frac{V_{\rm ref} \cdot T_{\rm abint}}{R_i \cdot C_i}  } $$
-\end{minipage}
-
-$$ \boxed{ \text{DC: } V_{\rm int} = A_{\rm GND}- \frac{1}{R_i \cdot C_i} \, (V_{\rm in1}- A_{\rm GND}) \cdot T_{\rm int} }  $$
-$$ \boxed{ \Delta V_{\rm abint} = A_{\rm GND} - V_{\rm int} = - \frac{1}{R_i \cdot C_i} \, (V_{\rm ref} - A_{\rm GND}) \cdot T_{\rm abint} } $$ 
-
-
-\begin{minipage}[c]{0.33\columnwidth}
-    $$ \boxed{ T_{\rm abint} = - \frac{V_{\rm in1} \cdot T_{\rm int}}{V_{\rm ref}} } $$ % mit V_AGND??
+    \small{COMPOUT = 1 während Abintegration}
 \end{minipage}
 \hfill
 \begin{minipage}[c]{0.3\columnwidth}
-    $$ \boxed{ V_{\rm in1} = - V_{\rm ref} \frac{T_{\rm abint}}{T_{\rm int}} } $$ % mit V_AGND?
-\end{minipage}
-\hfill
-\begin{minipage}[c]{0.3\columnwidth}
-    $$ \boxed{ V_{\rm abint} = - V_{\rm int} } $$ %?
+    \includegraphics[width=\columnwidth]{images/dual_slope_ADC_timing.png}
 \end{minipage}
 
-\begin{minipage}[c]{0.45\columnwidth}
-    $$ \boxed{ -\frac{\overline{V_{\rm in}}}{V_{\rm ref}}= \frac{T_{\rm abint}}{T_{\rm int}} = \frac{n \cdot T_{clk}}{N \cdot T_{clk} } } $$
-\end{minipage}
-\hfill
-\begin{minipage}[c]{0.53\columnwidth}
-    $$ \boxed{ V_{\rm int} = \int\limits_0^{T_{\rm int}} - \frac{1}{R_i \cdot C_i} \, V_{\rm in1} + V_{\rm int,0} } $$
-\end{minipage}
+\textbf{1. Aufintegration} (feste Zeit $T_{\rm int} = N \cdot T_{clk}$)
+$$ \boxed{ V_{\rm int} = A_{\rm GND} - \frac{1}{R_i \cdot C_i} \, (V_{\rm in1} - A_{\rm GND}) \cdot T_{\rm int} } $$
+
+\textbf{2. Abintegration} mit $V_{\rm ref}$ bis zurück auf $A_{\rm GND}$ (Dauer $T_{\rm abint} = n \cdot T_{clk}$)
+$$ \boxed{ \Delta V_{\rm abint} = A_{\rm GND} - V_{\rm int} = - \frac{1}{R_i \cdot C_i} \, (V_{\rm ref} - A_{\rm GND}) \cdot T_{\rm abint} } $$
+
+\textbf{3. Ergebnis} (Gleichsetzen von 1.\ und 2.; $R_i$ und $C_i$ kürzen sich weg)
+$$ \boxed{ V_{\rm in1} - A_{\rm GND} = - (V_{\rm ref} - A_{\rm GND}) \, \frac{T_{\rm abint}}{T_{\rm int}} } $$
+
+Für $A_{\rm GND} = 0\,V$:
+$$ \boxed{ -\frac{\overline{V_{\rm in}}}{V_{\rm ref}} = \frac{T_{\rm abint}}{T_{\rm int}} = \frac{n \cdot T_{clk}}{N \cdot T_{clk}} = \frac{n}{N} } $$
+
+\begin{itemize}
+    \item $\overline{V_{\rm in}}$ = Mittelwert der Eingangsspannung über $T_{\rm int}$
+    \item $n$ = Zählerstand nach Abintegration = ADC-Wert
+\end{itemize}
 
 \vspace{0.2cm}
 
@@ -332,9 +320,8 @@ $$ \boxed{ \Delta V_{\rm abint} = A_{\rm GND} - V_{\rm int} = - \frac{1}{R_i \cd
 
 \vspace{0.1cm}
 
-Frequenzen $f = \frac{1}{T}$ , wobei $T$ der Intergrationszeit entspricht, werden perfekt unterdrückt \\
+Frequenzen $f = \frac{1}{T}$, wobei $T$ der Integrationszeit entspricht, werden perfekt unterdrückt \\
 \textrightarrow\ Integrationszeit $T = 20 \, \milli \second$ unterdrückt Netzbrumm von $50 \, \hertz$
-
 
 \subsubsection{Charge Balancing ADC (Sigma-Delta-Wandler)}
 

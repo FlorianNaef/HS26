@@ -38,3 +38,33 @@ so wählen, dass $\var(X)$ minimal wird \\
     $$ \boxed{ \var(X) = \frac{\sigma_1^2 \, \sigma_2^2}{\sigma_1^2 + \sigma_2^2} } $$
 \end{minipage}
 
+\subsection{Kalman-Filter}
+
+\subsubsection{Aufgabe}
+
+Schätzen Sie den Zustand $x(k)$ aus dem Systemmodell $x(k+1) = \phi_k x(k) + u(k)$ und den Messungen $z(k) = H_k x(k) + w(k)$, wobei die Fehler $u(k)$ und $w(k)$ unbekannt sind. \\
+(Die Einzelmessung ist nicht die einzige Informationsquelle über den Systemzustand.)
+
+
+\subsubsection{Lösung}
+
+\begin{itemize}
+    \item Systemmodell: $x(k+1) = \phi_k x(k) + u(k)$, $z(k) = H_k x(k) + w(k)$ \\
+    \item Fehler: $E(u_i) = E(w_i) = 0$, Komponenten von $u(k)$ und $w(k)$ unabhängig, $\var(u_i) = q_i$, $\var(w_i) = r_i$, $\cov(u_i, u_j) = 0$, $\cov(w_i, w_j) = 0$ \\
+    \item Zusatz: Schätzfehler $\tilde{x}_k = \hat{x}_k - x_k$ unabhängig von $u_k$ und $w_k$
+\end{itemize}
+
+Schätzaufgabe: $E(\tilde{x}_k) = 0$ und minimales $\var(\tilde{x}_k)$, mit $P_k = E(\tilde{x}_k \tilde{x}_k^T)$.
+
+Vorhersage (eine Zeitschritt):
+$$ \hat{x}_{k+1|k} = \phi_k \, \hat{x}_k $$
+$$ P_{k+1|k} = \phi_k P_k \phi_k^T + Q_k $$
+
+Korrektur: Fehler $z(k+1) - H_{k+1} \hat{x}_{k+1|k}$; Varianz $P_{k+1}$ minimalisieren:
+$$ P_{k+1} = (I - K_{k+1} H_{k+1}) P_{k+1|k} (I - K_{k+1} H_{k+1})^T + K_{k+1} R_{k+1} K_{k+1}^T $$
+$$ K_{k+1} = P_{k+1|k} H_{k+1}^T \left( H_{k+1} P_{k+1|k} H_{k+1}^T + R_{k+1} \right)^{-1} $$
+$$ \hat{x}_{k+1} = \hat{x}_{k+1|k} + K_{k+1} \left( z(k+1) - H_{k+1} \hat{x}_{k+1|k} \right) $$
+
+Konvergenz: Konstatives System $\Rightarrow P_k = P$, $K_k = K$.
+
+Bei $\phi_k = 0$ und $Q_k = 0$ (keine Dynamik, keine Systemfehler) reduziert sich der Filter auf die gewichtete Kombination der Messwerte.
