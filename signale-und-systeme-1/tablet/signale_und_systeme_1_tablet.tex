@@ -1,0 +1,339 @@
+% Eigene Tablet-Version von "Signale und Systeme 1"
+% Kompilieren mit:  latexmk -pdf -interaction=nonstopmode signale_und_systeme_1_tablet.tex
+% Voraussetzung:    vorher  python3 prepare_tablet.py  ausführen
+%                   (erzeugt sections_tablet/ mit Sprungzielen aus sections/)
+\documentclass[10pt, a4paper]{extarticle}
+
+\def\title{Signale und Systeme 1}
+\def\shorttitle{SigSys1 Tablet}
+\def\dozent{Eigene Ausarbeitung}
+\def\semester{Tablet-Version}
+\def\author{Eigene Ausarbeitung}
+\def\repo{}
+\def\version{Tablet 1.0}
+\def\pagelimit{999}
+\def\titleoption{normal}
+\def\enableToC{true}
+
+\input{preamble_tablet.tex}
+
+\begin{document}
+
+% ================= Deckseite =================
+\thispagestyle{empty}
+\hypertarget{start}{}
+\pdfbookmark[0]{Start}{start}
+\vspace*{30mm}
+\begin{center}
+  {\fontsize{30}{34}\selectfont\bfseries Signale und Systeme 1\par}
+\end{center}
+\vspace{16mm}
+
+\hubbtn{hub-start}{Themen-Hub}{Aufgabe lesen, Thema antippen, fertig.}
+\hubbtn{toc-start}{Inhaltsverzeichnis}{Alle Kapitel und Unterkapitel als grosse Zeilen.}
+\hubbtn{register-start}{Formelregister A--Z}{Stichwort antippen --- ersetzt die Suche.}
+\hubbtn{workflow-start}{Prüfungs-Workflow}{Signal klassieren, Werkzeug wählen, rechnen.}
+
+\vfill
+
+% ================= Themen-Hub =================
+\clearpage
+\hypertarget{hub-start}{}
+\pdfbookmark[0]{Themen-Hub}{hub-start}
+\section*{Themen-Hub: Was steht in der Aufgabe?}
+Tippe das passende Thema an. Jeder Button springt direkt zum Abschnitt.
+
+\hubbtn{sec:signalklassen}{Signal klassieren}{Energie- oder Leistungssignal? Klasse 1, 2a oder 2b.}
+\hubbtn{sec:linearer-mittelwert}{Mittelwerte, RMS, Varianz}{Linear, quadratisch, Effektivwert, Sigma.}
+\hubbtn{sec:autokorrelationsfunktion-akf}{AKF und KKF}{Autokorrelation und Kreuzkorrelation je Signalklasse.}
+\hubbtn{sec:faltung}{Faltung}{Grafisch falten und Eigenschaften des Faltungsprodukts.}
+\hubbtn{sec:wichtige-funktionen-im-zeitbereich}{Sprung, Dirac, Rechteck, Sinc}{Die wichtigsten Funktionen im Zeitbereich auf einen Blick.}
+\hubbtn{sec:amplitudendichte}{Amplitudendichte und Gauss}{Dichte $p(a)$, Mittelwerte, stochastische Signale.}
+\hubbtn{sec:signalflussdiagramme-sfd}{Signalflussdiagramm (SFD)}{Reduzieren, Mason, Transposition, Skalierung, OPV.}
+\hubbtn{sec:fourier-reihe-trigonometrische-darstellung}{Fourier-Reihe}{Trigonometrisch, harmonisch oder komplex --- Koeffizienten und Symmetrien.}
+\hubbtn{sec:fourier-transformation}{Fourier-Transformation}{Existenz, Eigenschaften, Korrespondenzen, Leistungsspektren.}
+\hubbtn{sec:laplace-transformatio}{Laplace-Transformation}{Berechnen, rücktransformieren (PBZ), DGL lösen, Konvergenzhalbebene.}
+\hubbtn{sec:systembeschreibung}{Systeme klassieren}{Kausal, linear, zeitinvariant, statisch oder dynamisch?}
+\hubbtn{sec:lti-systeme}{LTI-Systeme}{Ausgangssignal, Frequenzgang, Stabilität, Laufzeiten, Klirrfaktor.}
+\hubbtn{sec:anhang}{Anhang}{Integrale, Trigonometrie, alle Korrespondenzpaare und Dichtefunktionen.}
+
+% ================= Prüfungs-Workflow (erweitert) =================
+\clearpage
+\hypertarget{workflow-start}{}
+\pdfbookmark[0]{Prüfungs-Workflow}{workflow-start}
+\section*{Prüfungs-Workflow in sechs Schritten}
+Dieser Ablauf ist die eigene Arbeitsweise, die hinter dieser Zusammenfassung steht.
+Er spart in der Prüfung Zeit, weil nicht gesucht, sondern entschieden wird.
+
+\begin{enumerate}
+  \item \textbf{Signal oder System?} Lies die Aufgabe und entscheide: Ist ein Signal
+        gegeben (dann Schritt 2) oder ein System (dann Schritt 5)?
+  \item \textbf{Signalklasse bestimmen.} Endliche Energie ($W_n$ endlich, Klasse 1)
+        oder Leistung (Klasse 2a periodisch / 2b stochastisch)? Davon hängt ab,
+        welche Mittelwert-, AKF- und Spektralformel gilt.
+        $\rightarrow$ \hyperlink{sec:signalklassen}{Signalklassen und Energie/Leistung}
+  \item \textbf{Periodisch oder aperiodisch?} Periodisch $\rightarrow$ Fourier-Reihe.
+        Aperiodisch mit endlicher Energie $\rightarrow$ Fourier-Transformation.
+        DGL oder Anfangswert $\rightarrow$ Laplace.
+        $\rightarrow$ \hyperlink{sec:fourier-reihe-trigonometrische-darstellung}{Fourier-Reihe},
+        \hyperlink{sec:fourier-transformation}{Fourier-Transformation},
+        \hyperlink{sec:laplace-transformation-wichtige-korrespondenzpaare}{Laplace-Paare im Anhang}
+  \item \textbf{Symmetrien zuerst.} Achsensymmetrie, Halbperioden-Symmetrie und
+        gerade/ungerade Anteile halbieren die Koeffizienten-Rechnung fast immer.
+        $\rightarrow$ \hyperlink{sec:tipps-zur-berechnung-der-koeffizienten}{Tipps zur Koeffizienten-Berechnung}
+  \item \textbf{System beschreiben.} Block oder SFD in die Normalform bringen,
+        dann Impulsantwort/Frequenzgang lesen. Stabilität und Laufzeit getrennt prüfen.
+        $\rightarrow$ \hyperlink{sec:signalflussdiagramme-sfd}{SFD-Regeln},
+        \hyperlink{sec:bestimmung-des-ausgangssignals}{LTI-Ausgangssignal},
+        \hyperlink{sec:stabilitaet-von-lti-systemen}{Stabilität}
+  \item \textbf{Ergebnis plausibilisieren.} Grenzwert bei $\omega = 0$ oder $t = 0$,
+        Leistung mit Parseval gegenrechnen, Vorzeichen und Einheiten kontrollieren.
+        $\rightarrow$ \hyperlink{sec:parseval-s-theorem}{Parseval},
+        \hyperlink{register-start}{Formelregister A--Z}
+\end{enumerate}
+
+\subsection*{Welches Werkzeug zuerst?}
+
+\begin{center}
+{\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{p{52mm}p{58mm}p{54mm}}
+  \toprule
+  \textbf{Aufgabenmuster} & \textbf{Erstes Werkzeug} & \textbf{Direkt öffnen} \\
+  \midrule
+  Signal periodisch, Spektrum gefragt & Fourier-Reihe, Koeffizienten über Symmetrien & \hyperlink{sec:fourier-reihe-trigonometrische-darstellung}{Fourier-Reihe} \\
+  Signal aperiodisch, Energie endlich & Fourier-Transformation, Korrespondenzen & \hyperlink{sec:fourier-transformation}{Fourier-Transformation} \\
+  DGL, Anfangswert oder Kausalität & Laplace, Konvergenzhalbebene prüfen & \hyperlink{sec:laplace-transformatio}{Laplace} \\
+  SFD oder Blockdiagramm gegeben & Mason-Regel oder Reduktionsregeln & \hyperlink{sec:mason-s-regel}{Mason-Regel} \\
+  LTI-System mit Eingang, Ausgang gesucht & Faltung oder Frequenzgang $H(\jimg\omega)$ & \hyperlink{sec:bestimmung-des-ausgangssignals}{LTI-Ausgang} \\
+  Rauschen, Dichte oder Mittelwerte & Amplitudendichte und Klassengrenzen & \hyperlink{sec:amplitudendichte}{Amplitudendichte} \\
+  \bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection*{Stolperfallen}
+\begin{itemize}
+  \item \textbf{Klasse 1 gegen 2:} $W_n$ endlich heisst $P_n = 0$. Die passende
+        Mittelwert- und AKF-Formel hängt an der Klasse, nicht nur am Signalbild.
+  \item \textbf{Reihe oder Transformation:} periodisch gibt diskrete Frequenzen
+        (Reihe), aperiodisch ein stetiges Spektrum (FT). $\omega_0 = 2\pi/T_0$ nicht vergessen.
+  \item \textbf{Laplace-Ableitung:} Anfangswerte gehören in die Gleichung
+        ($sX(s) - x(0)$), sonst stimmt das Ergebnis nicht, auch wenn die Algebra sitzt.
+  \item \textbf{Symmetrie zuerst:} gerade Funktion $\Rightarrow b_k = 0$,
+        ungerade Funktion $\Rightarrow a_k = 0$. Das spart die Hälfte der Rechnung.
+  \item \textbf{Mason:} sich berührende Schleifen sind im Nenner $\Delta$ nicht
+        unabhängig --- sie dürfen nicht einfach miteinander multipliziert werden.
+  \item \textbf{Vorzeichen-Systeme:} Fourier arbeitet mit $\jimg\omega$, Laplace mit $s$.
+        Korrespondenzen nicht ungeprüft zwischen den beiden mischen.
+\end{itemize}
+
+\subsection*{Checkliste vor dem Abgeben}
+\begin{itemize}
+  \item[\textsquare] Klasse und Werkzeug passen wirklich zur Aufgabe?
+  \item[\textsquare] Grenzwert bei $t = 0$ bzw. $\omega = 0$ plausibel?
+  \item[\textsquare] Leistung mit Parseval gegengeprüft?
+  \item[\textsquare] Einheiten und Vorzeichen (Faktor $\jimg$) kontrolliert?
+\end{itemize}
+
+\vspace{2mm}
+\hubbtn{register-start}{Formel nicht gefunden?}{Ins A--Z-Register --- Stichwort statt Suche.}
+
+% ================= Inhaltsverzeichnis =================
+\clearpage
+\hypertarget{toc-start}{}
+\pdfbookmark[0]{Inhaltsverzeichnis}{toc-start}
+\section*{Inhaltsverzeichnis}
+Tippe eine Zeile an, um zum Abschnitt zu springen.
+Die Seitenzahl am Zeilenende ist die PDF-Seite dieses Dokuments.
+
+\begingroup
+\renewcommand{\contentsname}{}%
+\renewcommand{\baselinestretch}{1.35}\selectfont
+\tableofcontents
+\endgroup
+
+% ================= Kapitel =================
+\pagestyle{tablet}
+\clearpage \input{sections_tablet/01_signalbeschreibung.tex}
+\clearpage \input{sections_tablet/02_signale_im_zeitbereich.tex}
+\clearpage \input{sections_tablet/03_wichtige_funktionen_im_zeitbereich.tex}
+\clearpage \input{sections_tablet/04_amplitudenanalyse.tex}
+\clearpage \input{sections_tablet/05_signalflussdiagramme.tex}
+\clearpage \input{sections_tablet/06_frequenzanalyse.tex}
+\clearpage \input{sections_tablet/07_fouriertransformation.tex}
+\clearpage \input{sections_tablet/08_laplacetransformation.tex}
+\clearpage \input{sections_tablet/09_systembeschreibung.tex}
+\clearpage \input{sections_tablet/10_LTI_systeme.tex}
+\clearpage \input{sections_tablet/99_anhang.tex}
+
+% ================= Formelregister A-Z =================
+\clearpage
+\hypertarget{register-start}{}
+\pdfbookmark[0]{Formelregister A-Z}{register-start}
+\section*{Formelregister A--Z}
+Jede Zeile ist ein Button: Stichwort antippen, der Sprung geht zur Formel.
+Die Seitenzahl nennt die PDF-Seite. Ersetzt die Suche ohne Tastatur.
+
+\vspace{1mm}
+\begin{center}
+\regjump{A}\ \regjump{B}\ \regjump{C}\ \regjump{D}\ \regjump{E}\ \regjump{F}\ \regjump{G}\\
+\vspace{2mm}
+\regjump{H}\ \regjump{I}\ \regjump{K}\ \regjump{L}\ \regjump{M}\ \regjump{N}\ \regjump{O}\\
+\vspace{2mm}
+\regjump{P}\ \regjump{R}\ \regjump{S}\ \regjump{T}\ \regjump{U}\ \regjump{V}\ \regjump{W}\ \regjump{Z}
+\end{center}
+
+\regletter{A}
+\regbtn{autokorrelationsfunktion-akf}{AKF}{Autokorrelationsfunktion, alle Signalklassen}
+\regbtn{akf-fuer-reelle-periodische-leistungssignale-klasse-2a}{AKF 2a}{periodische Leistungssignale}
+\regbtn{akf-fuer-energiesignale-klasse-1}{AKF Klasse 1}{Energiesignale}
+\regbtn{amplitudendichte}{Amplitudendichte}{$p(a)$}
+\regbtn{beispiele-amplitudendichten}{Amplitudendichten Beispiele}{Sinus, Dreieck, Rechteck (Anhang)}
+\regbtn{achsensymmetrien}{Achsensymmetrien}{Koeffizienten gratis streichen}
+\regbtn{ableitung-im-zeitbereich}{Ableitung Zeitbereich (FT)}{$x'(t) \circ\!\!-\!\!\bullet\ \jimg\omega X(\jimg\omega)$}
+\regbtn{ableitung-en-im-zeitbereich}{Ableitung Zeitbereich (Laplace)}{$sX(s)$ minus Anfangswerte}
+\regbtn{aehnlichkeit-streckung}{Ähnlichkeit/Streckung (FT)}{Skalierung im Zeitbereich}
+\regbtn{aehnlichkeit-streckung-2}{Ähnlichkeit/Streckung (Laplace)}{Skalierung im Zeitbereich}
+
+\regletter{B}
+\regbtn{bessel-s-theorem-rayleigh-s-theorem}{Bessel/Rayleigh}{Leistung aus Koeffizienten}
+\regbtn{bibo-stabilitaet}{BIBO-Stabilität}{beschränktes Ein-/Ausgangssignal}
+\regbtn{berechnung-der-fourier-koeffizienten}{Fourier-Koeffizienten}{trigonometrisch berechnen}
+
+\regletter{C}
+\regbtn{berechnung-der-komplexen-fourier-koeffizienten-c-k}{komplexe Koeffizienten}{$c_k$ der Fourier-Reihe}
+\regbtn{trigonometrie}{Trigonometrie}{Tabelle und Formeln (Anhang)}
+
+\regletter{D}
+\regbtn{deltafunktion-dirac-stoss}{Deltafunktion}{$\delta(t)$ und Eigenschaften}
+\regbtn{dreieckimpuls}{Dreieckimpuls}{$\Lambda_a(t)$}
+\regbtn{zusammenstellung-einiger-dichtefunktionen}{Dichtefunktionen}{Zusammenstellung (Anhang)}
+\regbtn{lineare-dgl-mittels-laplacetransformation-loesen}{DGL lösen}{mit Laplace, Schritt für Schritt}
+\regbtn{verschiebung-im-frequenzbereich-daempfung-im-zeitbereich}{Dämpfung}{Verschiebung im Frequenzbereich (Laplace)}
+
+\regletter{E}
+\regbtn{energie-und-leistungssignale}{Energie-/Leistungssignale}{Signalklassen 1, 2a, 2b}
+\regbtn{normierte-signalenergie-w-n-normierte-signalleistung-p-n}{normierte $W_n$, $P_n$}{Energie und Leistung}
+\regbtn{effektivwert-rms}{Effektivwert (RMS)}{$X_{\rm eff}$}
+\regbtn{einheitssprung}{Einheitssprung}{$u(t)$}
+\regbtn{energiedichtespektrum}{Energiedichtespektrum}{Spektrum von Energiesignalen}
+
+\regletter{F}
+\regbtn{faltung}{Faltung}{Produkt im Zeitbereich}
+\regbtn{grafische-faltung}{grafische Faltung}{Faltdreieck und Integration}
+\regbtn{fourier-reihe-trigonometrische-darstellung}{Fourier-Reihe trigonometrisch}{Basisfunktionen $a_k, b_k$}
+\regbtn{fourier-reihe-harmonische-darstellung}{Fourier-Reihe harmonisch}{Amplitude und Phase}
+\regbtn{fourier-reihe-komplexe-darstellung}{Fourier-Reihe komplex}{$c_k$}
+\regbtn{berechnung-der-fouriertransformation}{Fourier-Transformation}{Berechnung von $F(\jimg\omega)$}
+\regbtn{eigenschaften-der-fourier-transformation}{Fourier-Eigenschaften}{Übersicht aller Sätze}
+\regbtn{fourier-transformation-wichtige-korrespondenzpaare}{FT-Korrespondenzpaare}{Tabelle (Anhang)}
+\regbtn{frequenzgang}{Frequenzgang}{$H(\jimg\omega)$}
+\regbtn{fundamentales-sfd-1-ordnung}{fundamentales SFD}{1. Ordnung}
+
+\regletter{G}
+\regbtn{gauss-verteilung-normalverteilung-n}{Gauss-Verteilung}{$N(\mu,\sigma)$}
+\regbtn{gleichverteilung}{Gleichverteilung}{Dichte und Mittelwerte}
+\regbtn{gibbs-sches-phaenomen}{Gibbs}{Gibbs'sches Phänomen}
+\regbtn{gruppenlaufzeit}{Gruppenlaufzeit}{$\tau_G(\omega)$}
+\regbtn{grenzstabilitaet}{Grenzstabilität}{Grenzfall der Stabilität}
+\regbtn{grenzwertsaetze}{Grenzwertsätze}{Laplace: Anfangswert und Endwert}
+
+\regletter{H}
+\regbtn{zusammenhang-harmonische-oberwellen}{Harmonische/Oberwellen}{Zusammenhang (Anhang)}
+
+\regletter{I}
+\regbtn{zusammenhang-impulsantwort-einheitssprungantwort}{Impulsantwort/Sprünge}{Zusammenhang der Antworten}
+\regbtn{integration-im-zeitbereich}{Integration Zeitbereich (FT)}{Integralsatz}
+\regbtn{integration-im-zeitbereich-2}{Integration Zeitbereich (Laplace)}{Integralsatz}
+\regbtn{invertierbare-systeme}{invertierbare Systeme}{Umkehrsystem}
+
+\regletter{K}
+\regbtn{kreuzkorrelationsfunktion-kkf}{KKF}{Kreuzkorrelationsfunktion}
+\regbtn{kausale-vs-akausale-systeme}{kausal/akausal}{Kausalität}
+\regbtn{klirrfaktor}{Klirrfaktor}{definiert und berechnet}
+\regbtn{konvergenzhalbebene}{Konvergenzhalbebene}{ROV der Laplace-Transformation}
+\regbtn{konvergenzgeschwindigkeit}{Konvergenzgeschwindigkeit}{Fourier-Transformation}
+
+\regletter{L}
+\regbtn{berechnung-der-laplace-transformation}{Laplace-Transformation}{Berechnung}
+\regbtn{eigenschaften-der-laplace-transformation}{Laplace-Eigenschaften}{Übersicht aller Sätze}
+\regbtn{laplace-transformation-wichtige-korrespondenzpaare}{Laplace-Korrespondenzpaare}{Tabelle (Anhang)}
+\regbtn{ruecktransformation-gebrochen-rationaler-funktionen-pbz}{PBZ}{Partialbruch-Zerlegung}
+\regbtn{leistungsdichtespektrum}{Leistungsdichtespektrum}{stochastische Signale}
+\regbtn{linearer-mittelwert}{linearer Mittelwert}{$X_0 = X_m$}
+\regbtn{bestimmung-des-ausgangssignals}{LTI-Ausgangssignal}{$y(t)$ bestimmen}
+
+\regletter{M}
+\regbtn{mason-s-regel}{Mason-Regel}{Uebertragungsfunktion aus dem SFD}
+\regbtn{zusammenhaenge}{Mittelwerte Zusammenhänge}{Varianz, RMS, Leistung}
+\regbtn{mittelwert-n-ordnung}{Mittelwert n. Ordnung}{allgemeine Definition}
+\regbtn{zusammenhaenge-zwischen-den-groessen}{LTI-Grössen}{Zusammenhänge}
+
+\regletter{N}
+\regbtn{nichtlineare-systeme}{nichtlineare Systeme}{Linearität prüfen}
+\regbtn{negative-phasenlaufzeit}{negative Phasenlaufzeit}{Sonderfall}
+\regbtn{negative-gruppenlaufzeit}{negative Gruppenlaufzeit}{Sonderfall}
+
+\regletter{O}
+\regbtn{anwendung-operationsverstaerker}{OPV}{Operationsverstärker als SFD}
+\regbtn{ordnung-eines-sfd}{Ordnung SFD}{Ordnung bestimmen}
+\regbtn{orthogonalitaetsrelationen-trigo-funktionen}{Orthogonalität}{Trigo-Funktionen}
+
+\regletter{P}
+\regbtn{parseval-s-theorem}{Parseval}{Energie/Leistung im Frequenzbereich}
+\regbtn{periodizitaet}{Periodizität}{periodische Signale}
+\regbtn{phasenlaufzeit}{Phasenlaufzeit}{$\tau_P(\omega)$}
+\regbtn{pfadinversion}{Pfadinversion}{SFD-Reduktion}
+
+\regletter{R}
+\regbtn{rechteckimpuls}{Rechteckimpuls}{$p_a(t)$}
+\regbtn{rampenfunktion}{Rampenfunktion}{$r(t)$}
+\regbtn{rauschen}{Rauschen}{Grundlagen}
+\regbtn{signal-rausch-verhaeltnis-snr}{SNR}{Signal-Rausch-Verhältnis $a_r$}
+\regbtn{ruecktransformation-mittels-residuensatz}{Residuensatz}{Rücktransformation}
+
+\regletter{S}
+\regbtn{definitionen}{SFD Definitionen}{Knopf, Schleife, Pfad}
+\regbtn{reduktionsregeln}{SFD Reduktion}{alle Regeln}
+\regbtn{schleifenreduktion}{Schleifenreduktion}{Mehrfachschleifen}
+\regbtn{signumfunktion}{Signumfunktion}{$\mathrm{sgn}(t)$}
+\regbtn{sincfunktion}{Sincfunktion}{$\mathrm{sinc}(t)$}
+\regbtn{skalierung}{Skalierung}{SFD skalieren}
+\regbtn{stabilitaet-von-lti-systemen}{Stabilität LTI}{alle Fälle}
+\regbtn{standardabweichung}{Standardabweichung}{$\sigma$}
+\regbtn{stochastische-signale}{stochastische Signale}{Klasse 2b}
+\regbtn{substitution-bei-integralen}{Substitution}{Substitution bei Integralen}
+
+\regletter{T}
+\regbtn{transposition}{Transposition}{SFD transponieren}
+\regbtn{klirrdaempfungsmass}{THD/Klirrdämpfung}{Klirrdampfungsmass und THD}
+\regbtn{tipp-berechnung-von-f-0}{Tipp: $F(0)$}{Fourier-Wert bei Null}
+
+\regletter{U}
+\regbtn{uebertragungsfunktion-utf-eines-sfd-1-ordnung}{UTF SFD}{Uebertragungsfunktion 1. Ordnung}
+\regbtn{umrechnung-der-fourier-koeffizienten}{Umrechnung Koeffizienten}{zwischen den Darstellungen}
+\regbtn{ruecktransformation-mittels-umkehrintegral}{Umkehrintegral}{Laplace zurück}
+
+\regletter{V}
+\regbtn{varianz}{Varianz}{$\mathrm{Var}(x) = \sigma^2$}
+\regbtn{verschiebung-im-zeitbereich}{Verschiebung Zeit (FT)}{Zeitverschiebung}
+\regbtn{verschiebung-im-zeitbereich-2}{Verschiebung Zeit (Laplace)}{Zeitverschiebung}
+\regbtn{verschiebung-im-frequenzbereich}{Verschiebung Frequenz (FT)}{Modulation}
+\regbtn{vertauschungssatz-dualitaet}{Vertauschungssatz}{Dualität FT}
+
+\regletter{W}
+\regbtn{wiener-chintschin-theorem}{Wiener--Chintschin}{AKF und Spektrum}
+\regbtn{wichtige-integrale}{Wichtige Integrale}{Tabelle (Anhang)}
+
+\regletter{Z}
+\regbtn{zeitinvariante-systeme}{Zeitinvariante Systeme}{Zeitinvarianz prüfen}
+\regbtn{zeitumkehrunng}{Zeitumkehrung}{FT-Satz}
+\regbtn{zusammenhang-lt-und-ft}{Zusammenhang LT--FT}{Laplace und Fourier}
+\regbtn{zusammenschalten-von-lti-systemen}{Zusammenschalten LTI}{Kette, Parallel, Rückkopplung}
+
+\vspace{6mm}
+{\small Hinweis: Die ``(S.~\dots)``-Angaben in den Kapitelüberschriften sind die
+Seiten im Kursskript und helfen, bei Unklarheit im Skript nachzuschlagen --- in der
+Prüfung brauchst du sie nicht. Alle Sprünge in diesem Dokument bleiben offline
+im Dokument. \par}
+
+\end{document}

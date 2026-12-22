@@ -1,0 +1,127 @@
+% Tablet-Preamble: baut auf dem Original-Preamble auf (alle eigenen
+% Befehle, Farben und Pakete bleiben erhalten), stellt aber alles auf
+% einspaltiges Lesen am Tablet um:
+%   - grössere Schrift (10 pt statt 8 pt), eine Spalte
+%   - grosse, farbige Touch-Buttons in der Fusszeile (Inhalt / Themen / A-Z)
+%   - klickbares, grosses Inhaltsverzeichnis (touchbare Zeilenhöhe)
+%   - PDF-Gliederung (Lesezeichen) für die Reader-Outline in Xodo
+%   - KEIN JavaScript: Xodo und die meisten Tablet-Reader ignorieren
+%     PDF-JavaScript. Native Links werden dagegen zuverlässig unterstützt.
+%   - Die 20-Seiten-Grenze des Druck-Booklets gilt hier nicht.
+
+\RequirePackage{tocloft}
+\input{../preamble.tex}
+
+% ---- Seitenlayout: einspaltig, Platz für die Touch-Fusszeile ----
+\geometry{left=9mm, right=9mm, top=13mm, bottom=19mm,
+          headheight=0mm, headsep=0mm, footskip=13mm}
+\graphicspath{{../}} % Bilder liegen im Hauptordner unter images/
+\DeclareMathSizes{10}{10}{7.5}{6}
+\def\pagelimit{999} % keine rote Warnseite ab Seite 20 (das gilt nur für den Druck)
+
+% ---- Farben für Navigation ----
+\definecolor{navcol}{HTML}{0F766E}      % Kopf-/Button-Farbe (tiefes Türk)
+\definecolor{navcoldark}{HTML}{115E59}
+\definecolor{regback}{HTML}{ECFDF5}     % Register-Zeilen
+\definecolor{regbar}{HTML}{0F766E}
+\definecolor{hubback}{HTML}{0F766E}
+\definecolor{linkblue}{HTML}{1D4ED8}
+
+% ---- Links sichtbar machen (wichtig zum Entdecken ohne Maus-Hover) ----
+\hypersetup{pdfkeywords={Signale und Systeme 1, Tablet-Version, Formelregister, Fourier, Laplace, LTI},
+            colorlinks=true, linkcolor=linkblue, urlcolor=linkblue,
+            bookmarksopen=true, bookmarksopenlevel=1, pdfdisplaydoctitle=true}
+
+% ---- Inhaltsverzeichnis: grosse Schrift, hohe Zeilen (Finger statt Maus) ----
+\setcounter{tocdepth}{2}
+\renewcommand{\cftsecfont}{\bfseries\large}
+\renewcommand{\cftsecpagefont}{\bfseries\large}
+\renewcommand{\cftsubsecfont}{\normalsize}
+\renewcommand{\cftsubsecpagefont}{\normalsize}
+\renewcommand{\cftsecindent}{0mm}
+\renewcommand{\cftsecnumwidth}{9mm}
+\renewcommand{\cftsubsecindent}{9mm}
+\renewcommand{\cftsubsecnumwidth}{11mm}
+\setlength{\cftbeforesecskip}{3.5mm}
+\setlength{\cftbeforesubsecskip}{1.8mm}
+
+% ---- Überschriften: höherer Balken = leichter zu treffen, klarere Hierarchie ----
+\titleformat{\section}
+            {\Large\bfseries}
+            {}
+            {0mm}
+            {\tikz{\node[fill=sectioncolor, text=sectextcol,
+                      text width=\textwidth-4pt,
+                      minimum height=9mm, inner sep=3pt, align=left]
+                      {\thesection\ #1};}}
+\titlespacing{\section}{0mm}{5mm}{3mm}
+\titleformat{\subsection}
+            {\large\bfseries}
+            {}
+            {0mm}
+            {\phantomsection\tikz{\node[fill=subsectioncolor, text=subsectextcol,
+                      text width=\textwidth-4pt,
+                      minimum height=7mm, inner sep=3pt, align=left]
+                      {\thesubsection\ #1};}}
+\titlespacing{\subsection}{0mm}{4mm}{1.5mm}
+
+% Nummerlose Ueberschriften (Deck-/Frontmatter-Seiten) gleich hoch ziehen
+\titleformat{numberless, name=\section}
+            {\Large\bfseries}{}{0mm}
+            {\tikz{\node[fill=sectioncolor, text=sectextcol,
+                      text width=\textwidth-4pt,
+                      minimum height=9mm, inner sep=3pt, align=left]{#1};}}
+\titleformat{numberless, name=\subsection}
+            {\large\bfseries}{}{0mm}
+            {\phantomsection\tikz{\node[fill=subsectioncolor, text=subsectextcol,
+                      text width=\textwidth-4pt,
+                      minimum height=7mm, inner sep=3pt, align=left]{#1};}}
+
+% ---- Touch-Buttons ----
+% \navbtn{Breite}{Ziel}{Text} -- fester 9-mm-Balken, Ziel = benanntes Ziel (named dest)
+\newcommand{\navbtn}[3]{%
+  \hyperlink{#2}{\colorbox{navcol}{\parbox[c][9mm][c]{#1}{%
+    \centering\textcolor{white}{\textbf{#3}}}}}}
+
+% Fusszeile: links Inhalt, Mitte Seitenzahl, rechts Themen-Hub + A-Z-Register.
+% Auf jeder Seite gleich -> immer an derselben Stelle zu treffen, auch ohne Suche.
+\newcommand{\tabletfooter}{%
+  \fancyfoot[L]{\navbtn{21mm}{toc-start}{Inhalt}}%
+  \fancyfoot[C]{\textbf{\thepage}}%
+  \fancyfoot[R]{\navbtn{23mm}{hub-start}{Themen}\hspace{2mm}%
+                \navbtn{27mm}{register-start}{A--Z Register}}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\fancypagestyle{tablet}{\fancyhf{}\tabletfooter}
+\fancypagestyle{plain}{\fancyhf{}\tabletfooter}
+\pagestyle{tablet}
+
+% ---- Hub-Button (volle Breite, Titel + Kurzerklärung) ----
+% \hubbtn{Ziel}{Titel}{Beschreibung}
+\newcommand{\hubbtn}[3]{%
+  \hyperlink{#1}{\colorbox{hubback}{\parbox[c][12.5mm][c]{\dimexpr\textwidth-6mm\relax}{%
+    \centering\textcolor{white}{\textbf{\large #2}}\\[1mm]%
+    \textcolor{white}{\small #3}}}}%
+  \par\vspace{2mm}}
+
+% ---- Register ----
+% Buchstaben-Kopf mit Sprungziel reg-X
+\newcommand{\regletter}[1]{%
+  \hypertarget{reg-#1}{}\par\vspace{2mm}%
+  {\colorbox{regbar}{\parbox[c][10mm][c]{\dimexpr\textwidth-6mm\relax}{%
+     \textcolor{white}{\textbf{\LARGE #1}}\hfill%
+     \hyperlink{toc-start}{\textcolor{white}{\small zum Inhalt}}}}}%
+  \par\vspace{2mm}}
+
+% Eintrag: \regbtn{Ziel-Slug ohne sec:}{Stichwort}{Kurzformel / Hinweis}
+% Die Seitenzahl kommt automatisch aus dem Label am Ziel.
+\newcommand{\regbtn}[3]{%
+  \hyperlink{sec:#1}{\colorbox{regback}{\parbox[c][9mm][c]{\dimexpr\textwidth-4mm\relax}{%
+     \textcolor{black}{\textbf{#2}\quad #3\hfill S.~\pageref*{sec:#1}}}}}%
+  \par\vspace{1.4mm}}
+
+% Kleiner Buchstaben-Button für die A-Z-Sprungleiste
+\newcommand{\regjump}[1]{%
+  \hyperlink{reg-#1}{\colorbox{navcol}{\parbox[c][8mm][c]{9mm}{%
+    \centering\textcolor{white}{\textbf{#1}}}}}}
